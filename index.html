@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="氟塑料管材系统指南：全面了解 PTFE、PFA、FEP、ETFE、PVDF、PCTFE 等材料的特性、差异、制造工艺、选型与安装维护。">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>氟塑料管材指南｜材料、选型、工艺与应用</title>
+  <style>
+    :root {
+      --ink: #17243b;
+      --muted: #627087;
+      --line: #e4eaf2;
+      --paper: #ffffff;
+      --bg: #f5f8fc;
+      --blue: #2563eb;
+      --blue-dark: #1747b0;
+      --cyan: #0ea5a4;
+      --soft-blue: #eaf1ff;
+      --soft-cyan: #e8f8f6;
+      --soft-amber: #fff6df;
+      --shadow: 0 16px 44px rgba(27, 49, 86, .08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(228,234,242,.85);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: white;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      font-size: 13px;
+      letter-spacing: -.05em;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: white !important;
+      background: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 70px;
+      background:
+        radial-gradient(circle at 84% 18%, rgba(14,165,164,.13), transparent 25%),
+        radial-gradient(circle at 10% 12%, rgba(37,99,235,.10), transparent 28%),
+        linear-gradient(180deg, #fff 0%, #f5f8fc 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 46px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid #dce7fa;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: rgba(255,255,255,.75);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+    h1 { margin: 20px 0 16px; max-width: 760px; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.13; letter-spacing: -.055em; }
+    .gradient-text { color: var(--blue); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: white;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .button.primary { border-color: var(--blue); color: white; background: var(--blue); }
+    .hero-note { margin-top: 16px; color: #78859a; font-size: 12px; }
+
+    .pipe-visual {
+      min-height: 330px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e8eef7;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(235,243,252,.8));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pipe-visual::before, .pipe-visual::after {
+      content: "";
+      position: absolute;
+      width: 410px;
+      height: 110px;
+      border-radius: 100px;
+      transform: rotate(-28deg);
+      box-shadow: inset 0 0 0 12px rgba(255,255,255,.82), inset 0 0 0 22px rgba(37,99,235,.16), 0 22px 40px rgba(40,70,120,.12);
+    }
+    .pipe-visual::before { background: linear-gradient(90deg, #c9d9f3, #fff 48%, #9db9e8); left: -70px; top: 92px; }
+    .pipe-visual::after { background: linear-gradient(90deg, #a5e0dc, #fff 48%, #78c9c4); right: -112px; bottom: 60px; transform: rotate(-28deg) scale(.8); }
+    .visual-label {
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      top: 20px;
+      padding: 9px 12px;
+      color: #36506f;
+      border: 1px solid rgba(220,230,242,.9);
+      border-radius: 12px;
+      background: rgba(255,255,255,.83);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .visual-caption {
+      position: absolute;
+      z-index: 2;
+      left: 20px;
+      bottom: 18px;
+      color: #52657f;
+      font-size: 12px;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; }
+    .stat {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.78);
+    }
+    .stat strong { display: block; font-size: 15px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    main { padding: 12px 0 70px; }
+    .section { padding: 58px 0 20px; }
+    .section-heading { max-width: 760px; margin-bottom: 24px; }
+    .kicker { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 7px 0 10px; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.25; letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    p { margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 6px 20px rgba(27,49,86,.025);
+    }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .icon {
+      width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 14px;
+      border-radius: 12px; color: var(--blue); background: var(--soft-blue); font-weight: 850; font-size: 12px;
+    }
+    .icon.teal { color: #078280; background: var(--soft-cyan); }
+    .icon.amber { color: #976800; background: var(--soft-amber); }
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 12px 12px 0;
+      color: #38536b;
+      background: var(--soft-cyan);
+      font-size: 13px;
+    }
+    .callout strong { color: var(--ink); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .pill { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #52647b; background: #fbfcfe; font-size: 11px; }
+
+    .material-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; }
+    .search-box {
+      width: min(100%, 340px);
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: white;
+    }
+    .search-box span { color: #8a96a8; }
+    .search-box input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
+    .filter-hint { color: var(--muted); font-size: 12px; }
+    .material-card { display: flex; flex-direction: column; min-height: 250px; }
+    .material-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .material-abbr { color: var(--blue); font-weight: 900; font-size: 20px; letter-spacing: -.04em; }
+    .material-tag { padding: 4px 8px; border-radius: 999px; color: #66748a; background: #f2f5f9; font-size: 10px; white-space: nowrap; }
+    .material-card h3 { margin-top: 5px; }
+    .material-card ul { padding-left: 17px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .material-card li { margin: 4px 0; }
+    .material-card .best-for { margin-top: auto; padding-top: 14px; color: #34566e; font-size: 11px; }
+    .material-card .best-for strong { color: var(--ink); }
+    .no-results { display: none; padding: 24px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: 14px; background: white; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 12px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #485a72; background: #f7f9fc; font-size: 11px; }
+    td:first-child { color: var(--ink); font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .rating { color: var(--blue-dark); font-weight: 750; }
+    .table-note { margin: 10px 2px 0; color: var(--muted); font-size: 11px; }
+
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: step; }
+    .step {
+      position: relative; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: white;
+    }
+    .step::before {
+      counter-increment: step; content: "0" counter(step);
+      display: inline-grid; place-items: center; width: 31px; height: 31px; margin-bottom: 13px;
+      border-radius: 10px; color: white; background: var(--blue); font-size: 11px; font-weight: 800;
+    }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .application { display: flex; gap: 13px; align-items: flex-start; }
+    .application .icon { flex: 0 0 38px; }
+    .application p { margin: 0; }
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .check {
+      display: flex; gap: 10px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: white;
+      color: #526178; font-size: 12px;
+    }
+    .check::before { content: "✓"; flex: 0 0 20px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; color: #087f75; background: var(--soft-cyan); font-weight: 900; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details { border: 1px solid var(--line); border-radius: 14px; background: white; }
+    summary { position: relative; padding: 16px 46px 16px 17px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 750; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 18px; top: 12px; color: var(--blue); font-size: 21px; }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 17px 17px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .glossary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .term { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .term strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .term span { color: var(--muted); font-size: 11px; }
+    .disclaimer {
+      margin-top: 26px; padding: 18px; border: 1px solid #f0dfb6; border-radius: 15px;
+      color: #715b2d; background: #fffaf0; font-size: 12px;
+    }
+
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .backtop { color: var(--blue); font-weight: 750; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .pipe-visual { min-height: 260px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { gap: 12px; }
+      .nav-links a:nth-child(n+5) { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .nav { min-height: 60px; }
+      .nav-links { display: none; }
+      .hero { padding: 54px 0 42px; }
+      .hero-copy { font-size: 15px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-4, .checklist, .glossary { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .section { padding-top: 42px; }
+      .card { padding: 18px; }
+      .pipe-visual { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="氟塑料管材指南首页">
+        <span class="brand-mark">F·管</span>
+        <span>氟塑料管材指南</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#intro">基础认知</a>
+        <a href="#materials">材料百科</a>
+        <a href="#compare">性能对比</a>
+        <a href="#selection">如何选型</a>
+        <a href="#process">制造工艺</a>
+        <a href="#applications">应用场景</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="#selection">开始选型</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">材料知识 · 工程选型 · 应用参考</span>
+        <h1>读懂氟塑料管材，<br><span class="gradient-text">从材料到应用</span></h1>
+        <p class="hero-copy">
+          氟塑料管材以耐化学介质、耐温和电绝缘等特性见长，常用于化工、半导体、制药、
+          实验室及设备配管。本指南系统介绍常见材料、性能差异、制造方式、选型逻辑与使用注意事项。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#materials">浏览材料百科　→</a>
+          <a class="button" href="#compare">查看性能对比</a>
+        </div>
+        <p class="hero-note">提示：不存在适用于所有介质、温度和压力条件的“万能氟塑料管”。</p>
+        <div class="stats">
+          <div class="stat"><strong>多种材料体系</strong><span>PTFE、PFA、FEP、ETFE 等</span></div>
+          <div class="stat"><strong>多种产品结构</strong><span>直管、软管、波纹管、衬里管</span></div>
+          <div class="stat"><strong>按工况选型</strong><span>介质、温度、压力、洁净度</span></div>
+          <div class="stat"><strong>重视系统设计</strong><span>接头、弯曲、支撑与验证</span></div>
+        </div>
+      </div>
+      <div class="pipe-visual" aria-label="氟塑料管材示意图">
+        <span class="visual-label">FLUOROPOLYMER TUBING</span>
+        <span class="visual-caption">示意图仅用于说明管材概念</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section" id="intro">
+      <div class="section-heading">
+        <span class="kicker">01 / 基础认知</span>
+        <h2>什么是氟塑料管材？</h2>
+        <p>“氟塑料”是含氟聚合物材料的统称。不同树脂的分子结构、加工方式和产品形态不同，最终表现也不同。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>材料，不是单一产品</h3>
+          <p>PTFE、PFA、FEP、ETFE、PVDF、PCTFE 等都属于常见含氟聚合物，但它们在柔韧性、加工性、渗透、纯度及成本方面各有特点。</p>
+        </article>
+        <article class="card">
+          <div class="icon teal">02</div>
+          <h3>管材，不只是管壁</h3>
+          <p>系统性能还取决于尺寸公差、壁厚、接头形式、焊接或扩口工艺、支撑方式、弯曲半径及安装质量，不能只看树脂名称。</p>
+        </article>
+        <article class="card">
+          <div class="icon amber">03</div>
+          <h3>“耐腐蚀”也有边界</h3>
+          <p>耐受性与具体介质、浓度、温度、压力、时间、应力及污染要求有关。混合介质、渗透和应力开裂等风险需要单独评估。</p>
+        </article>
+      </div>
+      <div class="callout"><strong>快速判断：</strong>先确认工况和验收要求，再选材料与结构；不要仅凭“耐酸”“耐高温”之类宣传用语作最终决策。</div>
+    </section>
+
+    <section class="section" id="materials">
+      <div class="section-heading">
+        <span class="kicker">02 / 材料百科</span>
+        <h2>常见氟塑料管材材料</h2>
+        <p>以下是初步认识。具体产品能力请以制造商针对目标介质、温度、压力和尺寸出具的数据为准。</p>
+      </div>
+      <div class="material-tools">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="materialSearch" type="search" placeholder="搜索材料或特性，如：透明、柔韧、洁净" aria-label="搜索材料和特性">
+        </label>
+        <span class="filter-hint">输入材料缩写、中文名称或关键词筛选</span>
+      </div>
+      <div class="grid-3" id="materialGrid">
+        <article class="card material-card" data-search="ptfe 聚四氟乙烯 特氟龙 耐化学 耐温 低摩擦 不熔融加工 挤出糊膏">
+          <div class="material-top"><span class="material-abbr">PTFE</span><span class="material-tag">通用代表材料</span></div>
+          <h3>聚四氟乙烯</h3>
+          <p>以优异的化学惰性、低摩擦和宽广的使用温度能力著称。常见管材通过糊膏挤出等方式制造。</p>
+          <ul>
+            <li>优势：耐多种化学介质、低摩擦、电绝缘性能突出。</li>
+            <li>注意：通常不能像普通热塑性塑料那样直接熔融挤出；蠕变、渗透、连接方式需关注。</li>
+            <li>产品形态：直管、软管、波纹管、编织增强软管、衬里管等。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>强腐蚀介质、低摩擦、特殊电气绝缘。</div>
+        </article>
+
+        <article class="card material-card" data-search="pfa 可熔融加工 全氟烷氧基 洁净 半导体 高纯 透明 耐化学 热熔焊">
+          <div class="material-top"><span class="material-abbr">PFA</span><span class="material-tag">高纯系统常见</span></div>
+          <h3>全氟烷氧基聚合物</h3>
+          <p>保留较强的耐化学性，同时具有热塑性加工特点。部分产品可用于对洁净度要求较高的流体系统。</p>
+          <ul>
+            <li>优势：可熔融加工，便于挤出和热熔连接；特定牌号可满足高洁净需求。</li>
+            <li>注意：不同牌号的纯度、析出、渗透和机械性能并不相同。</li>
+            <li>选购时：确认树脂牌号、洁净包装、批次追溯及连接工艺兼容性。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>高纯化学品输送、洁净设备配管。</div>
+        </article>
+
+        <article class="card material-card" data-search="fep 氟化乙烯丙烯 共聚物 透明 柔软 可熔融加工 化学 实验室">
+          <div class="material-top"><span class="material-abbr">FEP</span><span class="material-tag">透明管材常见</span></div>
+          <h3>氟化乙烯丙烯共聚物</h3>
+          <p>具有较好的透明性和可加工性，常见于需要观察流体或采用热塑性加工的管路产品。</p>
+          <ul>
+            <li>优势：可熔融加工，透明度通常较好，具有良好的耐化学性。</li>
+            <li>注意：机械、温度和渗透表现需与具体工况匹配，不能直接等同于 PTFE 或 PFA。</li>
+            <li>选型时：同时核对温度、压力、流体洁净要求与接头方案。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>透明观察、实验设备、一般化学输送。</div>
+        </article>
+
+        <article class="card material-card" data-search="etfe 乙烯四氟乙烯 共聚物 韧性 强度 耐磨 机械性能 化工">
+          <div class="material-top"><span class="material-abbr">ETFE</span><span class="material-tag">韧性与强度</span></div>
+          <h3>乙烯—四氟乙烯共聚物</h3>
+          <p>通常具有较好的韧性和机械强度，适用于需要兼顾耐化学性与机械性能的特定应用。</p>
+          <ul>
+            <li>优势：机械韧性较突出，常以热塑性方式加工。</li>
+            <li>注意：耐介质能力、温度范围和纯度等级要按牌号和产品验证。</li>
+            <li>系统设计：评估弯曲、磨损、外部冲击及接头处的应力集中。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>对韧性、机械强度有要求的配管场景。</div>
+        </article>
+
+        <article class="card material-card" data-search="pvdf 聚偏氟乙烯 刚性 管道 焊接 水处理 化工 半导体">
+          <div class="material-top"><span class="material-abbr">PVDF</span><span class="material-tag">刚性管路常见</span></div>
+          <h3>聚偏氟乙烯</h3>
+          <p>兼具一定耐化学性、机械性能和加工便利性，常见于刚性管道、管件及设备系统。</p>
+          <ul>
+            <li>优势：相对易于加工和连接，管件系统较丰富，机械刚性较好。</li>
+            <li>注意：其耐温、耐溶剂和纯度表现与全氟材料不同，需逐项核对介质。</li>
+            <li>应用时：关注焊接质量、热膨胀、支撑间距和系统清洁度。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>化工、水处理、设备管路及部分高洁净系统。</div>
+        </article>
+
+        <article class="card material-card" data-search="pctfe 聚三氟氯乙烯 低温 气体阻隔 尺寸稳定 刚性">
+          <div class="material-top"><span class="material-abbr">PCTFE</span><span class="material-tag">低渗透方向</span></div>
+          <h3>聚三氟氯乙烯</h3>
+          <p>以尺寸稳定、低温性能和气体阻隔特性等受到关注，常用于较为专门的密封或流体应用。</p>
+          <ul>
+            <li>优势：某些应用中具有较好的气体阻隔性和尺寸稳定性。</li>
+            <li>注意：供应形式、加工方式和可获得规格可能与常见管材材料不同。</li>
+            <li>选型时：确认是否有符合尺寸、压力和连接要求的成熟产品。</li>
+          </ul>
+          <div class="best-for"><strong>常见关注点：</strong>低温、气体阻隔及特殊密封应用。</div>
+        </article>
+      </div>
+      <div class="no-results" id="noResults">没有找到匹配材料。试试输入 PTFE、透明、耐化学或柔韧。</div>
+      <div class="callout"><strong>名称提醒：</strong>“特氟龙”常被用作含氟材料的俗称或品牌相关称呼，不等同于某一种具体树脂。询价与设计文件应明确材料名称、牌号和产品结构。</div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-heading">
+        <span class="kicker">03 / 性能对比</span>
+        <h2>材料怎么比较？</h2>
+        <p>表格是定性概览，不是设计数据。相同材料的不同牌号、管壁结构和加工质量也会造成明显差异。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>材料</th><th>典型特点（定性）</th><th>加工与连接</th><th>常见产品方向</th><th>选型特别核对</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>PTFE</td><td>化学惰性、低摩擦、电绝缘突出</td><td>常见糊膏挤出；需匹配专用连接方案</td><td>软管、波纹管、衬里、特殊管路</td><td>蠕变、渗透、连接、压力与支撑</td></tr>
+            <tr><td>PFA</td><td>耐化学性强；适合多种洁净应用</td><td>可熔融加工；可采用经验证的热熔连接</td><td>高纯管路、设备配管</td><td>牌号纯度、洁净包装、焊接质量</td></tr>
+            <tr><td>FEP</td><td>透明、可熔融加工</td><td>热塑性加工，具体连接方式看系统</td><td>透明管、实验和设备管路</td><td>温压条件、介质兼容、渗透</td></tr>
+            <tr><td>ETFE</td><td>韧性与机械强度较突出</td><td>热塑性加工</td><td>机械要求较高的特殊配管</td><td>牌号耐化学性、弯曲与外部载荷</td></tr>
+            <tr><td>PVDF</td><td>刚性与加工性较好，系统配套常见</td><td>可按产品体系采用热熔等连接</td><td>刚性管道、管件、水处理与化工</td><td>具体介质、洁净等级、焊接与热膨胀</td></tr>
+            <tr><td>PCTFE</td><td>尺寸稳定、气体阻隔等特性受关注</td><td>依产品与供应体系确定</td><td>低温、阻隔或特殊密封配套</td><td>产品可得性、加工方式、压力与密封</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">“耐化学性强”“洁净”等描述不代表对所有化学品、浓度、温度和洁净标准都适用。应索取具体产品资料，并通过供应商确认或兼容性测试。</p>
+    </section>
+
+    <section class="section" id="structures">
+      <div class="section-heading">
+        <span class="kicker">04 / 产品结构</span>
+        <h2>氟塑料管材有哪些形态？</h2>
+        <p>除树脂之外，结构形态决定了柔性、耐压、安装方式和维护要求。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><div class="icon">直</div><h3>直管 / 硬管</h3><p>适合固定式管路。重点核对外径、内径、壁厚、直线度、支撑和热膨胀补偿。</p></article>
+        <article class="card"><div class="icon teal">软</div><h3>柔性软管</h3><p>便于设备连接和一定范围内的位移补偿。注意最小弯曲半径、真空能力、动态寿命及接头匹配。</p></article>
+        <article class="card"><div class="icon amber">波</div><h3>波纹管</h3><p>通过波纹结构提供柔性。应核对压力、真空、疲劳循环、介质滞留和清洁性，不宜任意拉伸或扭转。</p></article>
+        <article class="card"><div class="icon">编</div><h3>增强 / 编织软管</h3><p>通过外部增强层提升特定压力条件下的承载能力。内衬、增强层、外护套和端接都要匹配介质与环境。</p></article>
+        <article class="card"><div class="icon teal">衬</div><h3>衬里管</h3><p>在金属或其他承力管体内衬氟塑料。要关注衬层连续性、端部结构、真空或负压条件和衬里检查方法。</p></article>
+        <article class="card"><div class="icon amber">复</div><h3>复合 / 多层管</h3><p>通过多层材料实现阻隔、增强或外部保护。必须确认各层材料、粘结方式、耐温边界和介质接触层。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-heading">
+        <span class="kicker">05 / 制造工艺</span>
+        <h2>从树脂到管材：主要工艺</h2>
+        <p>不同聚合物的加工特性不同，因此工艺能力应结合材料和产品结构理解。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="icon">A</div>
+          <h3>糊膏挤出与烧结</h3>
+          <p>常用于 PTFE 管材制造。树脂、润滑剂、预成型、挤出和烧结等环节会影响尺寸、孔隙、表面与力学表现。应按产品要求检查均匀性和批次稳定性。</p>
+        </article>
+        <article class="card">
+          <div class="icon teal">B</div>
+          <h3>熔融挤出</h3>
+          <p>PFA、FEP、ETFE、PVDF 等热塑性材料可采用适配的熔融加工方式。模具、温度控制、冷却和牵引共同影响壁厚、尺寸和表面质量。</p>
+        </article>
+        <article class="card">
+          <div class="icon amber">C</div>
+          <h3>热熔焊接 / 对接连接</h3>
+          <p>常见于部分热塑性管路系统。连接工艺需使用匹配的设备、参数和操作规程，并对焊缝外观、同轴度及系统洁净度进行控制。</p>
+        </article>
+        <article class="card">
+          <div class="icon">D</div>
+          <h3>扩口、翻边与机械连接</h3>
+          <p>可用于某些软管或衬里管端部。接头结构要考虑密封面、预紧力、温度循环、材料蠕变和维护便利性，不能简单混用不同体系的零部件。</p>
+        </article>
+      </div>
+      <div class="callout"><strong>质量控制可关注：</strong>原料牌号与批次、尺寸和壁厚、表面缺陷、洁净包装、连接工艺验证、追溯文件以及适用的检验报告。</div>
+    </section>
+
+    <section class="section" id="selection">
+      <div class="section-heading">
+        <span class="kicker">06 / 工程选型</span>
+        <h2>氟塑料管材选型的 5 个步骤</h2>
+        <p>先定义边界条件，再比较材料和产品结构，最后核验系统而不是只核验一段管材。</p>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>列清介质</h3><p>写明化学品名称、浓度、杂质、混合情况、清洗液和可能的异常介质。</p></article>
+        <article class="step"><h3>确认工况</h3><p>确定连续与峰值温度、工作及瞬态压力、真空、流速和启停频率。</p></article>
+        <article class="step"><h3>定义产品</h3><p>明确直管、软管、波纹管或衬里管，以及尺寸、长度、颜色和端接方式。</p></article>
+        <article class="step"><h3>评估系统</h3><p>校核弯曲半径、支撑、热膨胀、振动、静电、洁净和检修要求。</p></article>
+        <article class="step"><h3>核验与验收</h3><p>索取数据表和适用证明；对关键工况做连接验证、兼容性评估和系统试验。</p></article>
+      </div>
+      <div class="section-heading" style="margin-top:32px;margin-bottom:16px">
+        <h3>询价或技术沟通时，建议准备这些信息</h3>
+      </div>
+      <div class="checklist">
+        <div class="check">输送介质、浓度、纯度与清洗介质</div>
+        <div class="check">连续 / 峰值温度与压力范围，是否有真空</div>
+        <div class="check">内径、外径、壁厚、长度及尺寸公差</div>
+        <div class="check">固定安装或动态弯曲，最小弯曲半径</div>
+        <div class="check">连接方式、接头材料及设备接口尺寸</div>
+        <div class="check">洁净、颗粒、析出、渗透或追溯要求</div>
+        <div class="check">室内 / 室外、紫外线、磨损、振动等环境</div>
+        <div class="check">适用法规、行业标准、验收文件与测试要求</div>
+      </div>
+      <div class="callout"><strong>选型底线：</strong>工作温度、压力和介质兼容性要针对管材及接头的完整组件核对。标称参数可能受温度、尺寸、脉动、安装和安全系数影响。</div>
+    </section>
+
+    <section class="section" id="applications">
+      <div class="section-heading">
+        <span class="kicker">07 / 应用场景</span>
+        <h2>氟塑料管材常见应用</h2>
+        <p>应用场景只是筛选线索，不代表任一材料或产品自动适用；实际使用需符合行业要求并经过工程确认。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card application"><div class="icon">化</div><div><h3>化工与精细化工</h3><p>腐蚀性化学品输送、设备连接、采样或局部衬里系统。</p></div></article>
+        <article class="card application"><div class="icon teal">芯</div><div><h3>半导体与电子制造</h3><p>关注高纯流体输送、颗粒控制、清洁包装、连接工艺与批次追溯。</p></div></article>
+        <article class="card application"><div class="icon amber">药</div><div><h3>制药与实验室</h3><p>关注介质兼容性、清洁方式、析出要求、验证文件及法规适用性。</p></div></article>
+        <article class="card application"><div class="icon">水</div><div><h3>水处理与环保设备</h3><p>管材与药剂、消毒流程、温度和压力条件应一并核对。</p></div></article>
+        <article class="card application"><div class="icon teal">电</div><div><h3>电气与仪器设备</h3><p>可能利用电绝缘、低摩擦或耐介质特性；还要核验电气与机械要求。</p></div></article>
+        <article class="card application"><div class="icon amber">冷</div><div><h3>低温与特殊气体系统</h3><p>关注低温韧性、气体渗透、密封结构、泄漏控制和适用的安全规范。</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="installation">
+      <div class="section-heading">
+        <span class="kicker">08 / 安装与维护</span>
+        <h2>安装、运行和维护要点</h2>
+        <p>管材选对了，仍需要正确安装和持续检查，才能降低泄漏、变形或提前失效的风险。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>安装前</h3>
+          <ul>
+            <li>核对材料、规格、批次、外观、端口保护和产品文件。</li>
+            <li>确认管路布局、接头规格、支撑点和热膨胀补偿方案。</li>
+            <li>洁净系统应使用合适的工具、环境和封口方式，避免颗粒或油污进入。</li>
+            <li>按制造商规定处理切管、去毛刺、焊接、扩口或装配。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>运行中</h3>
+          <ul>
+            <li>避免超过产品核定的温度、压力、真空和弯曲范围。</li>
+            <li>检查接头渗漏、异常变色、鼓包、折痕、磨损及支撑松动。</li>
+            <li>减少扭转、拉伸、反复弯折和外力挤压；软管不要作为承重结构。</li>
+            <li>定期检查周期应结合风险、介质危害和设备维护制度确定。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="disclaimer">
+        <strong>安全提醒：</strong>不得仅凭管材外观或材料名称判断其可承受的温度、压力、真空或化学介质。
+        涉及有毒、易燃、强腐蚀、高压、超洁净或生命科学用途时，应由有资质的工程与安全人员完成系统设计、风险评估和验收。
+        试压、吹扫、清洗及报废处理应遵循设备要求、所在地法规和制造商说明。
+      </div>
+    </section>
+
+    <section class="section" id="standards">
+      <div class="section-heading">
+        <span class="kicker">09 / 标准与文件</span>
+        <h2>采购时应核对哪些资料？</h2>
+        <p>标准适用性取决于国家或地区、行业、介质和最终用途。不要仅凭产品宣传页上的标准编号判断符合性。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><h3>产品技术文件</h3><p>材料名称与牌号、尺寸及公差、工作条件、连接方式、储存和安装说明。</p></article>
+        <article class="card"><h3>质量与追溯文件</h3><p>批次信息、检验报告、原料追溯、包装洁净要求及必要的符合性声明。</p></article>
+        <article class="card"><h3>应用专项证明</h3><p>按场景确认食品接触、制药、饮用水、电子级或其他法规和行业要求是否适用。</p></article>
+      </div>
+      <div class="callout"><strong>建议做法：</strong>先定义项目所在地及最终用途，再由采购、工程、质量和安全团队确认适用标准与验收条件，并要求供应商明确文件覆盖的材料、型号和批次范围。</div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-heading">
+        <span class="kicker">10 / 常见问题</span>
+        <h2>关于氟塑料管材的常见疑问</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>PTFE、PFA 和 FEP 哪个更好？</summary>
+          <p>没有脱离工况的绝对排名。PTFE 常因化学惰性、低摩擦等特性被考虑；PFA 常见于可熔融加工和高洁净系统；FEP 常因透明性和热塑性加工受到关注。最终要按介质、温压、洁净度、连接方式和成本综合比较。</p>
+        </details>
+        <details>
+          <summary>透明氟塑料管就一定是 FEP 吗？</summary>
+          <p>不能只凭外观确认材料。不同材料、壁厚、加工方式和产品结构会影响透明度。采购时应以标识、产品文件和供应商的材料声明为准。</p>
+        </details>
+        <details>
+          <summary>氟塑料管材可以用于所有强酸、强碱或溶剂吗？</summary>
+          <p>不可以这样概括。材料相容性取决于具体化学品、浓度、温度、时间、压力及应力状态；混合介质也可能带来不同结果。需查询具体牌号的兼容性数据，并对关键应用做验证。</p>
+        </details>
+        <details>
+          <summary>能不能把不同品牌或不同材料的管件混接？</summary>
+          <p>不要默认兼容。需核对尺寸体系、密封结构、材料、连接工艺和额定工况，并确认制造商允许该组合。高风险系统应进行连接验证与泄漏测试。</p>
+        </details>
+        <details>
+          <summary>如何判断管材适不适合高纯系统？</summary>
+          <p>不能只看树脂名称。应确认产品等级、生产与清洁控制、颗粒和析出数据、洁净包装、连接工艺、追溯文件，以及项目规定的验收方法。</p>
+        </details>
+        <details>
+          <summary>购买软管时，除了口径还要看什么？</summary>
+          <p>还要看内外径与公差、壁厚、长度、最小弯曲半径、工作压力及温度、动态使用情况、增强层、接头端接、介质兼容性和检验文件。</p>
+        </details>
+        <details>
+          <summary>氟塑料管材使用久了需要更换吗？</summary>
+          <p>应根据风险等级、实际工况、制造商建议和检查结果制定维护或更换周期。出现裂纹、鼓包、渗漏、硬化、过度变形或连接异常时，应按安全程序停止使用并评估原因。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="glossary">
+      <div class="section-heading">
+        <span class="kicker">11 / 术语速查</span>
+        <h2>读产品资料时常见的几个词</h2>
+      </div>
+      <div class="glossary">
+        <div class="term"><strong>额定工作压力</strong><span>制造商在规定条件下给出的使用压力指标，需结合温度、尺寸和产品结构解释。</span></div>
+        <div class="term"><strong>渗透</strong><span>流体或气体分子穿过材料的传递现象；与材料、厚度、介质和温度有关。</span></div>
+        <div class="term"><strong>蠕变</strong><span>材料在持续载荷或应力下随时间产生的变形，可能影响密封和尺寸稳定。</span></div>
+        <div class="term"><strong>最小弯曲半径</strong><span>产品允许弯曲的限制指标，应区分静态弯曲与动态反复弯曲。</span></div>
+        <div class="term"><strong>洁净包装</strong><span>为降低运输和储存污染而采用的包装方式；具体等级与保护能力需看供应商文件。</span></div>
+        <div class="term"><strong>热膨胀</strong><span>温度变化引起的尺寸变化；长距离或温差较大的管路需要纳入布局和支撑设计。</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>氟塑料管材指南 · 工程选型与材料知识科普</span>
+      <span>内容仅供一般参考，请以产品技术文件、适用法规和工程验证为准。</span>
+      <a class="backtop" href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("materialSearch");
+    const materialCards = [...document.querySelectorAll(".material-card")];
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      materialCards.forEach((card) => {
+        const searchableText = (card.innerText + " " + card.dataset.search).toLowerCase();
+        const matches = searchableText.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
